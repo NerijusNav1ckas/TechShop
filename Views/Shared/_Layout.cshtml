@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>TechShop</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-dark bg-dark">
+            <div class="container">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    TechShop
+                </a>
+
+                <div class="d-flex flex-wrap align-items-center gap-3">
+
+                    <a class="text-white"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        Pagrindinis
+                    </a>
+
+                    <a class="text-white"
+                       asp-controller="Products"
+                       asp-action="Index">
+                        Prekės
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    @if (User.IsInRole("Admin"))
+                    {
+                    <a class="text-white"
+                    asp-controller="Categories"
+                   asp-action="Index">
+                     Kategorijos
+                   </a>
+
+                  <a class="text-white"
+                   asp-controller="Users"
+                  asp-action="Index">
+                   Vartotojai
+                  </a>
+                 }
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                    {
+                        <a class="text-white"
+                           asp-controller="Orders"
+                           asp-action="Index">
+                            Visi užsakymai
+                        </a>
+                    }
+
+                    @if (User.IsInRole("Customer"))
+                    {
+                        <a class="text-white"
+                           asp-controller="Orders"
+                           asp-action="Index">
+                            Mano užsakymai
+                        </a>
+                    }
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="text-white">
+                            @User.Identity.Name
+                        </span>
+
+                        <form asp-controller="Account"
+                              asp-action="Logout"
+                              method="post">
+
+                            <button class="btn btn-danger"
+                                    type="submit">
+                                Atsijungti
+                            </button>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-light"
+                           asp-controller="Account"
+                           asp-action="Login">
+                            Prisijungti
+                        </a>
+
+                        <a class="btn btn-primary"
+                           asp-controller="Account"
+                           asp-action="Register">
+                            Registruotis
+                        </a>
+                    }
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-4">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top text-center mt-5 p-3">
+        &copy; 2026 TechShop
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

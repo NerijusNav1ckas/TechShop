@@ -1,0 +1,26 @@
+@model TechShop.Models.LoginViewModel
+
+<h2>Prisijungimas</h2>
+
+<form asp-action="Login" method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>El. paštas</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Slaptažodis</label>
+        <input asp-for="Password" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Prisijungti
+    </button>
+
+    <a asp-action="Register">Sukurti paskyrą</a>
+
+</form>

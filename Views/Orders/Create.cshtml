@@ -1,0 +1,66 @@
+@model TechShop.Models.Product
+
+<h1>Prekės užsakymas</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<div class="card p-4">
+
+    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl"
+             alt="@Model.Name"
+             style="width: 200px; object-fit: contain;" />
+    }
+
+    <h3>@Model.Name</h3>
+
+    <p>@Model.Description</p>
+
+    <p>Kaina: @Model.Price.ToString("F2") €</p>
+
+    <p>Sandėlyje: @Model.Quantity vnt.</p>
+
+    <form asp-action="Create"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <div class="mb-3">
+            <label>Užsakomas kiekis</label>
+
+            <input type="number"
+                   name="quantity"
+                   value="1"
+                   min="1"
+                   max="@Model.Quantity"
+                   class="form-control"
+                   required />
+        </div>
+
+        @if (Model.Quantity > 0)
+        {
+            <button type="submit" class="btn btn-success">
+                Patvirtinti užsakymą
+            </button>
+        }
+        else
+        {
+            <p class="text-danger">
+                Prekės sandėlyje nėra.
+            </p>
+        }
+
+        <a asp-controller="Products"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Atšaukti
+        </a>
+
+    </form>
+
+</div>

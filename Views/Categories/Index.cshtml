@@ -1,0 +1,56 @@
+@model List<TechShop.Models.Category>
+
+<h1>Kategorijų valdymas</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Pridėti kategoriją
+</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Pavadinimas</th>
+        <th>Veiksmai</th>
+    </tr>
+
+    @foreach (var category in Model)
+    {
+        <tr>
+            <td>@category.Id</td>
+            <td>@category.Name</td>
+            <td>
+                <a asp-action="Edit"
+                   asp-route-id="@category.Id"
+                   class="btn btn-warning">
+                    Redaguoti
+                </a>
+
+                <form asp-action="Delete"
+                      asp-route-id="@category.Id"
+                      method="post"
+                      class="d-inline">
+
+                    <button type="submit"
+                            class="btn btn-danger"
+                            onclick="return confirm('Ar tikrai norite pašalinti kategoriją?')">
+                        Šalinti
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+
+<a asp-controller="Products"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Grįžti į prekių katalogą
+</a>

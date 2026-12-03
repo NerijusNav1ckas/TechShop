@@ -1,0 +1,25 @@
+@model TechShop.Models.Category
+
+<h2>Kategorijos redagavimas</h2>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>Kategorijos pavadinimas</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Išsaugoti
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Atšaukti
+    </a>
+
+</form>

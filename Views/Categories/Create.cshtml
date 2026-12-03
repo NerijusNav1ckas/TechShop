@@ -1,0 +1,23 @@
+@model TechShop.Models.Category
+
+<h2>Nauja kategorija</h2>
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>Kategorijos pavadinimas</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Išsaugoti
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Atšaukti
+    </a>
+
+</form>

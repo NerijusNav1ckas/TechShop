@@ -1,0 +1,79 @@
+@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+
+<h1>Vartotojų valdymas</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="table-responsive">
+
+    <table class="table table-bordered align-middle">
+
+        <tr>
+            <th>El. paštas</th>
+            <th>Rolė</th>
+            <th>Veiksmai</th>
+        </tr>
+
+        @foreach (var user in Model)
+        {
+            string role = ViewBag.Roles[user.Id];
+
+            <tr>
+                <td>@user.Email</td>
+
+                <td>@role</td>
+
+                <td>
+                    @if (role.Split(", ").Contains("Admin"))
+                    {
+                        <span class="text-muted">
+                            Administratorius
+                        </span>
+                    }
+                    else
+                    {
+                        <form asp-action="ChangeRole"
+                              asp-route-id="@user.Id"
+                              method="post">
+
+                            <select name="role"
+                                    class="form-select mb-2">
+
+                                <option value="Customer"
+                                        selected="@(role == "Customer")">
+                                    Vartotojas
+                                </option>
+
+                                <option value="Manager"
+                                        selected="@(role == "Manager")">
+                                    Vadybininkas
+                                </option>
+
+                            </select>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Išsaugoti
+                            </button>
+
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+
+    </table>
+
+</div>

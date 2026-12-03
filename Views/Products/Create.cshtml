@@ -1,0 +1,41 @@
+@model TechShop.Models.Product
+
+<h1>Pridėti prekę</h1>
+
+<form asp-action="Create" method="post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <label>Pavadinimas</label>
+    <input asp-for="Name" class="form-control" />
+
+    <label>Aprašymas</label>
+    <input asp-for="Description" class="form-control" />
+
+    <label>Kaina</label>
+    <input asp-for="Price" class="form-control" />
+
+    <label>Kiekis</label>
+    <input asp-for="Quantity" class="form-control" />
+
+    <label>Kategorija</label>
+    <select asp-for="CategoryId" class="form-control">
+        @foreach (var category in ViewBag.Categories)
+        {
+            <option value="@category.Id">
+                @category.Name
+            </option>
+        }
+    </select>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Išsaugoti
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Atšaukti
+    </a>
+
+</form>
